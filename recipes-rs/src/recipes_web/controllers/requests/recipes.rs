@@ -1,3 +1,4 @@
+use crate::recipes_service::utils::Number;
 use actix_multipart::form::{tempfile::TempFile, MultipartForm};
 use serde::Deserialize;
 use utoipa::ToSchema;
@@ -20,7 +21,7 @@ pub struct ListRecipesQuery {
 pub struct NewIngredients {
     pub name: String,
     pub part: i16,
-    pub quantity: i32,
+    pub quantity: Number,
     pub unit: String,
 }
 

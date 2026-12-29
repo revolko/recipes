@@ -157,7 +157,7 @@ pub async fn recipes_create(
         .map(|rec_ing| NewRecipeIngredient {
             name: &rec_ing.name,
             part: rec_ing.part,
-            quantity: rec_ing.quantity,
+            quantity: &rec_ing.quantity,
             unit: &rec_ing.unit,
         })
         .collect();
@@ -223,7 +223,7 @@ pub async fn recipes_change(
             .map(|rec_ing| NewRecipeIngredient {
                 name: &rec_ing.name,
                 part: rec_ing.part,
-                quantity: rec_ing.quantity,
+                quantity: &rec_ing.quantity,
                 unit: &rec_ing.unit,
             })
             .collect()

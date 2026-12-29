@@ -3,6 +3,7 @@ use std::i16;
 
 use crate::recipes_service::models::recipe::Recipe;
 use crate::recipes_service::schema::{ingredients, recipe_ingredient};
+use crate::recipes_service::utils::Number;
 use bigdecimal::BigDecimal;
 use diesel::{Associations, Identifiable, Insertable, Queryable, Selectable};
 
@@ -39,6 +40,6 @@ pub struct RecipeIngredient {
 pub struct NewRecipeIngredient<'a> {
     pub name: &'a str,
     pub part: i16,
-    pub quantity: i32,
+    pub quantity: &'a Number,
     pub unit: &'a str,
 }
